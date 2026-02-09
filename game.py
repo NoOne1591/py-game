@@ -21,13 +21,11 @@ START_MENU = "START_MENU"
 COUNTDOWN = "COUNTDOWN"
 
 # Timing (milliseconds)
-LETTER_DISPLAY_MS = 5000  # 0.5 seconds per letter
-GUESS_PHASE_MS = 10000    # 5 seconds to guess the word
+LETTER_DISPLAY_MS = 900  
+GUESS_PHASE_MS = 10000  
 
 
 def load_word_list():
-	"""Return a small predefined list of English words."""
-	# Keep words simple and varied; you can extend this list.
 	return [
 		"python", "apple", "banana", "orange", "guitar", "puzzle",
 		"rocket", "dragon", "castle", "flower", "planet", "garden",
@@ -40,7 +38,7 @@ def load_word_list():
 def jumble_word(word):
 	"""Return a shuffled list of characters for the given word."""
 	letters = list(word)
-	# Shuffle until different ordering (if possible)
+
 	if len(letters) > 1:
 		while True:
 			random.shuffle(letters)
@@ -53,7 +51,7 @@ class Game:
 	def __init__(self):
 		pygame.init()
 		self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
-		pygame.display.set_caption("Reflex Word Guess")
+		pygame.display.set_caption("WordRush")
 		self.clock = pygame.time.Clock()
 
 		# Fonts
@@ -237,13 +235,13 @@ class Game:
 		current_ticks = pygame.time.get_ticks()
 
 		# Title
-		title = self.font_med.render("Reflex Word Guess", True, (220, 220, 220))
+		title = self.font_med.render("WordRush", True, (220, 220, 220))
 		self.screen.blit(title, (20, 20))
 
 		# Show state-specific UI
 		if self.state == START_MENU:
 			# Title and start button
-			self.draw_text_center("Reflex Word Guess", self.font_large, (240, 240, 240), y_offset=-100)
+			self.draw_text_center("WordRush", self.font_large, (240, 240, 240), y_offset=-100)
 			w, h = 200, 64
 			btn_rect = pygame.Rect(WIDTH//2 - w//2, HEIGHT//2 - h//2, w, h)
 			pygame.draw.rect(self.screen, (255, 255, 255), btn_rect, border_radius=8)
@@ -330,7 +328,6 @@ class Game:
 		else:
 			self.feedback_color = None
 
-		# Small help text at bottom
 		help_text = self.font_small.render("ESC: Quit | R: Restart after result", True, (150, 150, 150))
 		self.screen.blit(help_text, (20, HEIGHT - 30))
 
