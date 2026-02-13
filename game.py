@@ -26,13 +26,18 @@ GUESS_PHASE_MS = 10000
 
 
 def load_word_list():
-	return [
-		"python", "apple", "banana", "orange", "guitar", "puzzle",
-		"rocket", "dragon", "castle", "flower", "planet", "garden",
-		"window", "mountain", "river", "forest", "island", "banana",
-		"keyboard", "monitor", "coffee", "bottle", "camera",
-		"summer", "winter", "autumn", "spring", "breeze", "light",
-	]
+    return [
+        "abduct", "blight", "campus", "fluent", "monitor",
+        "plague", "autumn", "dancer", "castle", "thrive",
+        "backfire", "platinum", "claviers", "mountier", "sculptor",
+        "handiwork", "flowchart", "campaign", "strongly", "windstorm",
+        "blackout", "framework", "playhouse", "flintrock", "subfactor",
+        "campfire", "downright", "planet", "blueprint", "graciously",
+		"fabric", "jungle", "cradle", "staple",
+		"camera", "grateful", "mountain", "windlace",
+		"craftsmen", "guitar"
+    ]
+
 
 
 def jumble_word(word):
