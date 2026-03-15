@@ -49,7 +49,6 @@ def load_word_list():
 
 
 def jumble_word(word):
-	"""Return a shuffled list of characters for the given word."""
 	letters = list(word)
 
 	if len(letters) > 1:
@@ -77,13 +76,13 @@ class Game:
 		self.reset_game()
 
 		# Start menu / countdown helpers
-		self.start_button_rect = None
+		self.start_button_rect = None 
 		self.countdown_start_ticks = None
 		self.countdown_deadline = None
 		self.countdown_seconds = 3
 
 		# Player and leaderboard
-		self.player_name = ""
+		self.player_name = "" 
 		self.leaderboard = self.load_leaderboard()
 		self.game_start_time = None
 
@@ -104,7 +103,7 @@ class Game:
 		"""Save leaderboard to JSON file."""
 		try:
 			with open(LEADERBOARD_FILE, 'w') as f:
-				json.dump(self.leaderboard, f, indent=2)
+				json.dump(self.leaderboard, f, indent=2) 
 		except:
 			pass
 
